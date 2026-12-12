@@ -1,0 +1,41 @@
+time docker image build -f Dockerfile.naif -t sillage-api:naif .
+
+docker image build -f Dockerfile.naif -t sillage-api:naif .  0.20s user 0.32s system 2% cpu 19.868 total
+
+
+docker image build -f Dockerfile.naif -t sillage-api:naif .  0.12s user 0.16s system 5% cpu 5.281 total
+
+# regarder le poid de l'image
+docker image ls sillage-api:naif 
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+sillage-api:naif   d9d79da2ec75       1.44GB             0B       
+
+# Retenez ce chiffre, il va nous servir de point de comparaison
+
+-----
+
+#Construisez l'image de production, chronométrée
+time docker image build -t sillage-api:prod .
+> docker image build -t sillage-api:prod .  0.11s user 0.14s system 24% cpu 1.047 total
+
+#Comparez les poids:
+docker image ls sillage-api
+>                                                                                                                    i Info →   U  In Use
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+sillage-api:naif   d9d79da2ec75       1.44GB             0B        
+sillage-api:prod   57549bfaa0f7        438MB             0B   
+
+
+
+echo "# une autre modification anodine" >> app/main.py
+echo "=== Dockerfile naif ==="
+> docker image build -f Dockerfile.naif -t sillage-api:naif .  0.13s user 0.19s system 5% cpu 6.233 total
+
+
+echo "=== Dockerfile de production ==="
+time docker image build -t sillage-api:prod .
+docker image build -t sillage-api:prod .  0.14s user 0.24s system 4% cpu 8.006 total
+
+
+docker image build -t sillage-api:prod .  0.11s user 0.14s system 9% cpu 2.670 total
+docker image build -f Dockerfile.naif -t sillage-api:naif .  0.13s user 0.16s system 4% cpu 6.459 total
