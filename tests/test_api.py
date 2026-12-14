@@ -20,19 +20,12 @@ def test_health(api_url: str) -> None:
     assert resp.json()["status"] == "ok"
 
 
-#def test_index(api_url: str) -> None:
-#    """L'indexation du corpus reussit et indexe au moins un article."""
-#    resp = requests.post(f"{api_url}/index", timeout=TIMEOUT * 4)
-#    assert resp.status_code == 200
-#    assert resp.json()["indexed"] > 0
-
-
-# Test KO volontaire
 def test_index(api_url: str) -> None:
     """L'indexation du corpus reussit et indexe au moins un article."""
     resp = requests.post(f"{api_url}/index", timeout=TIMEOUT * 4)
-    assert resp.status_code == 400
-    assert resp.json()["indexed"] < 1
+    assert resp.status_code == 200
+    assert resp.json()["indexed"] > 0
+
 
 def test_search_is_semantic(api_url: str) -> None:
     """Une requete ramene des resultats pertinents par le sens.

@@ -32,13 +32,20 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # On repart d'une base propre et minimale. uv n'y existe pas.
 FROM python:3.12-slim AS final
 
-# curl est necessaire au HEALTHCHECK.
+# curl est necessaire au HEALTHCHECK. L'upgrade applique les correctifs de
+# securite publies depuis la construction de l'image de base.
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Un utilisateur non privilegie : on ne tourne jamais en root en production.
 RUN useradd --create-home --uid 1000 appuser
+
+# Le volume du cache de modeles se monte ici. Le dossier doit exister et
+# appartenir a appuser, sinon Docker le cree au nom de root.
+RUN mkdir -p /home/appuser/.cache/huggingface \
+    && chown -R appuser:appuser /home/appuser/.cache
 
 WORKDIR /app
 

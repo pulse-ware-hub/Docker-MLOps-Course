@@ -1,0 +1,6 @@
+# Propre à tests/Dockerfile : remplace le .dockerignore racine, qui exclut tests/.
+**
+!tests/**
+**/__pycache__
+**/*.pyc
+**/.DS_Store

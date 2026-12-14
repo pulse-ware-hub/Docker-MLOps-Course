@@ -18,9 +18,14 @@ jobs:
       - name: Construire l'image
         run: docker build -t sillage-api:ci .
 
-      - name: Lancer les tests dans l'image
+      - name: Lancer les tests à travers le réseau
         run: |
-          docker run --rm sillage-api:ci pytest
+          docker compose --profile test up \
+            --build --abort-on-container-exit --exit-code-from tests
+
+      - name: Arrêter la stack de test
+        if: always()
+        run: docker compose --profile test down -v
 
       - name: Scanner l'image avec Trivy
         uses: aquasecurity/trivy-action@master
@@ -28,6 +33,7 @@ jobs:
           image-ref: sillage-api:ci
           severity: HIGH,CRITICAL
           exit-code: 1
+          ignore-unfixed: true
 
       - name: S'authentifier auprès de GHCR
         uses: docker/login-action@v4

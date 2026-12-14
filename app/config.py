@@ -29,11 +29,13 @@ if not QDRANT_URL:
 # Collection Qdrant qui stocke les articles encodes.
 COLLECTION = os.environ.get("SILLAGE_COLLECTION", "articles")
 
-# Modele d'embeddings. all-MiniLM-L6-v2 produit des vecteurs de dimension 384,
-# tourne tres bien sur CPU, et pese environ 90 Mo. Il est telecharge au premier
-# demarrage dans le cache Hugging Face (voir HF_HOME dans le Dockerfile).
+# Modele d'embeddings. 
+# Le corpus est en francais, il faut donc un modele multilingue. 
+# Il est telecharge au premier demarrage dans le cache Hugging Face 
+# (voir HF_HOME dans le Dockerfile).
 EMBED_MODEL = os.environ.get(
-    "SILLAGE_EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2"
+    "SILLAGE_EMBED_MODEL",
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
 )
 EMBED_DIM = 384
 
